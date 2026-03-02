@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter Learning Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Serif+Display:ital@0;1&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root {
+  --bg:     #07090f;
+  --bg2:    #0d1018;
+  --bg3:    #121620;
+  --card:   #151922;
+  --card2:  #1a1f2e;
+  --border: #1e2535;
+  --border2:#2a3348;
+  --accent: #54c5f8;   /* Flutter cyan */
+  --accent2:#a8edaf;   /* green */
+  --accent3:#ffb74d;   /* amber */
+  --accent4:#f06292;   /* pink */
+  --accent5:#ba68c8;   /* purple */
+  --text:   #dde6f0;
+  --text2:  #7a90aa;
+  --text3:  #3d506a;
+  --red:    #f07070;
+  --code-bg:#060810;
+  --r:      12px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;line-height:1.6;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(135deg,#07090f 0%,#0a0f1f 60%,#050d14 100%);
+  border-bottom:1px solid var(--border);padding:0 24px;
+  position:sticky;top:0;z-index:200;backdrop-filter:blur(20px);
+}
+.header-inner{max-width:1500px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px;}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#54c5f8,#0288d1);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.logo-text{font-size:17px;font-weight:800;color:var(--text);letter-spacing:-0.3px;}
+.logo-text span{color:var(--accent);font-style:italic;font-family:'DM Serif Display',serif;}
+nav{display:flex;gap:3px;}
+.nav-btn{padding:7px 16px;border-radius:8px;border:none;background:transparent;color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;letter-spacing:.2px;}
+.nav-btn:hover{background:var(--card);color:var(--text);}
+.nav-btn.active{background:linear-gradient(135deg,#0288d1,#054f7a);color:white;}
+.header-right{display:flex;gap:10px;align-items:center;}
+.stat-pill{background:var(--card);border:1px solid var(--border);padding:4px 12px;border-radius:20px;font-size:11px;color:var(--text2);display:flex;align-items:center;gap:5px;}
+.stat-pill .n{color:var(--accent);font-weight:700;font-size:12px;}
+.icon-btn{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:7px 13px;color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:5px;font-weight:600;}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── PAGES ── */
+.page{display:none;max-width:1500px;margin:0 auto;padding:28px 24px 60px;}
+.page.active{display:block;}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:14px;}
+.pt{font-size:28px;font-weight:400;font-family:'DM Serif Display',serif;letter-spacing:-.3px;line-height:1.2;}
+.pt em{color:var(--accent);font-style:italic;}
+.ps{color:var(--text2);font-size:13px;margin-top:5px;line-height:1.5;}
+
+/* ── BUTTONS ── */
+.btn{padding:8px 18px;border-radius:9px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:6px;letter-spacing:.2px;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#0288d1);color:#05111a;}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(84,197,248,.35);}
+.btn-success{background:linear-gradient(135deg,var(--accent2),#4caf50);color:#071a09;}
+.btn-success:hover{transform:translateY(-1px);}
+.btn-danger{background:linear-gradient(135deg,var(--red),#c94e4e);color:white;}
+.btn-ghost{background:var(--card);border:1px solid var(--border2);color:var(--text2);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--card2);}
+.btn-sm{padding:5px 12px;font-size:12px;}
+.btn-amber{background:linear-gradient(135deg,var(--accent3),#e65100);color:#1a0a00;}
+
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;align-items:center;}
+.s-input{flex:1;min-width:180px;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:9px 15px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;transition:border-color .18s;}
+.s-input:focus{border-color:var(--accent);}
+.s-input::placeholder{color:var(--text3);}
+.f-select{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:9px 14px;color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;cursor:pointer;outline:none;}
+.f-select:focus{border-color:var(--accent);}
+
+/* ── TOPIC LAYOUT ── */
+.topic-layout{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start;}
+.t-sidebar{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;position:sticky;top:78px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.sg-head{padding:10px 16px;background:var(--bg2);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-bottom:1px solid var(--border);font-family:'Plus Jakarta Sans',sans-serif;}
+.sg-head:hover{background:var(--card2);}
+.sg-head .sg-count{color:var(--accent2);font-size:10px;}
+.sg-body{overflow:hidden;transition:max-height .28s ease;}
+.si{padding:9px 16px 9px 26px;font-size:12.5px;cursor:pointer;border-left:3px solid transparent;transition:all .13s;display:flex;align-items:center;justify-content:space-between;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.4;color:var(--text2);}
+.si:hover{background:var(--card2);border-left-color:var(--accent);color:var(--text);}
+.si.active{background:rgba(84,197,248,.1);border-left-color:var(--accent);color:var(--accent);}
+.si .si-name{flex:1;}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-left:6px;}
+.sdot-done{background:var(--accent2);}
+.sdot-prog{background:var(--accent3);}
+.sdot-todo{background:var(--border2);}
+
+/* ── TOPIC DETAIL ── */
+.t-detail{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:30px 32px 44px;min-height:480px;}
+.d-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:380px;color:var(--text3);gap:12px;text-align:center;}
+.d-empty .de-icon{font-size:52px;opacity:.25;}
+.d-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;}
+.d-title{font-size:23px;font-weight:400;font-family:'DM Serif Display',serif;line-height:1.3;}
+.d-cat{font-size:10px;color:var(--accent);background:rgba(84,197,248,.1);padding:3px 10px;border-radius:20px;font-weight:700;margin-top:6px;display:inline-block;letter-spacing:.6px;text-transform:uppercase;}
+.d-doc-link{font-size:11px;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-top:4px;opacity:.8;}
+.d-doc-link:hover{opacity:1;}
+
+/* STATUS ROW */
+.st-row{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding:13px 16px;background:var(--bg2);border-radius:10px;flex-wrap:wrap;}
+.st-lbl{font-size:11px;color:var(--text2);font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+.st-opts{display:flex;gap:7px;flex-wrap:wrap;}
+.st-opt{padding:5px 14px;border-radius:20px;border:1.5px solid var(--border);font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;background:transparent;color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;}
+.st-opt[data-v="todo"].sel{border-color:var(--border2);background:var(--border2);color:white;}
+.st-opt[data-v="learning"].sel{border-color:var(--accent3);background:rgba(255,183,77,.13);color:var(--accent3);}
+.st-opt[data-v="done"].sel{border-color:var(--accent2);background:rgba(168,237,175,.1);color:var(--accent2);}
+.st-opt[data-v="revision"].sel{border-color:var(--accent5);background:rgba(186,104,200,.1);color:var(--accent5);}
+
+/* SECTIONS */
+.sec{margin-bottom:26px;}
+.sec-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);margin-bottom:13px;display:flex;align-items:center;gap:9px;font-family:'Plus Jakarta Sans',sans-serif;}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* SUBTOPICS */
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;margin-bottom:12px;}
+.sub-chip{padding:8px 13px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;font-size:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:7px;line-height:1.5;color:var(--text2);}
+.sub-name{flex:1;word-break:break-word;}
+.sub-del{background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;flex-shrink:0;}
+.sub-del:hover{color:var(--red);}
+
+/* POINTS */
+.pts-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+.pt-item{display:flex;align-items:flex-start;gap:11px;padding:11px 15px;background:var(--bg2);border-radius:9px;border:1px solid var(--border);font-size:13px;line-height:1.6;}
+.pt-item .pt-txt{flex:1;word-break:break-word;}
+.pt-bul{color:var(--accent);margin-top:3px;flex-shrink:0;font-size:9px;}
+.pt-del{color:var(--text3);background:none;border:none;cursor:pointer;font-size:13px;flex-shrink:0;}
+.pt-del:hover{color:var(--red);}
+.add-row{display:flex;gap:8px;}
+.add-inp{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:9px 13px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;line-height:1.5;}
+.add-inp:focus{border-color:var(--accent);}
+.add-inp::placeholder{color:var(--text3);}
+
+/* CODE */
+.code-list{display:flex;flex-direction:column;gap:9px;margin-bottom:12px;}
+.code-item{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.code-hdr{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--border);background:var(--bg2);cursor:pointer;}
+.code-fname{font-family:'Fira Code',monospace;font-size:11.5px;color:var(--accent2);letter-spacing:.3px;}
+.code-editor{width:100%;min-height:145px;background:var(--code-bg);border:none;padding:15px;color:#cdd9e5;font-family:'Fira Code',monospace;font-size:12px;line-height:1.8;outline:none;resize:vertical;}
+.code-editor::placeholder{color:var(--text3);}
+.code-inp{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 13px;color:var(--text);font-family:'Fira Code',monospace;font-size:12px;outline:none;}
+.code-inp:focus{border-color:var(--accent2);}
+
+/* ── DAILY JOURNAL PAGE ── */
+.journal-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start;}
+.j-sidebar{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;position:sticky;top:78px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.j-sidebar-head{padding:14px 16px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.j-sidebar-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);}
+.j-entry-item{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:all .13s;}
+.j-entry-item:hover{background:var(--card2);}
+.j-entry-item.active{background:rgba(84,197,248,.08);border-left:3px solid var(--accent);}
+.j-entry-date{font-size:13px;font-weight:700;color:var(--text);}
+.j-entry-preview{font-size:11px;color:var(--text3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.j-entry-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+.j-tag{padding:2px 7px;background:rgba(84,197,248,.08);border:1px solid rgba(84,197,248,.15);border-radius:10px;font-size:10px;color:var(--accent);}
+
+.j-main{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:30px 32px 44px;min-height:480px;}
+.j-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:380px;color:var(--text3);gap:12px;text-align:center;}
+
+/* JOURNAL FORM */
+.j-form{display:flex;flex-direction:column;gap:18px;}
+.j-field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text2);margin-bottom:7px;}
+.j-inp{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:10px 14px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;line-height:1.6;}
+.j-inp:focus{border-color:var(--accent);}
+.j-inp::placeholder{color:var(--text3);}
+.j-textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:12px 14px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;outline:none;line-height:1.75;resize:vertical;min-height:110px;}
+.j-textarea:focus{border-color:var(--accent);}
+.j-textarea::placeholder{color:var(--text3);}
+.j-code-area{width:100%;background:var(--code-bg);border:1px solid var(--border);border-radius:9px;padding:14px;color:#cdd9e5;font-family:'Fira Code',monospace;font-size:12px;outline:none;line-height:1.8;resize:vertical;min-height:110px;}
+.j-code-area:focus{border-color:var(--accent2);}
+.j-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.j-select{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:10px 14px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;}
+.j-select:focus{border-color:var(--accent);}
+
+/* POINTS BUILDER inside journal */
+.pts-builder{display:flex;flex-direction:column;gap:7px;margin-bottom:10px;}
+.pb-item{display:flex;align-items:flex-start;gap:9px;padding:9px 13px;background:var(--bg2);border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.6;}
+.pb-txt{flex:1;word-break:break-word;}
+.pb-del{background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;}
+.pb-del:hover{color:var(--red);}
+
+/* JOURNAL VIEW (read mode) */
+.jv-header{margin-bottom:22px;}
+.jv-date{font-size:26px;font-weight:400;font-family:'DM Serif Display',serif;letter-spacing:-.3px;}
+.jv-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;align-items:center;}
+.jv-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.mood-great{background:rgba(168,237,175,.12);color:var(--accent2);border:1px solid rgba(168,237,175,.25);}
+.mood-good{background:rgba(84,197,248,.1);color:var(--accent);border:1px solid rgba(84,197,248,.2);}
+.mood-okay{background:rgba(255,183,77,.1);color:var(--accent3);border:1px solid rgba(255,183,77,.2);}
+.mood-hard{background:rgba(240,98,146,.1);color:var(--accent4);border:1px solid rgba(240,98,146,.2);}
+.jv-section{margin-bottom:20px;}
+.jv-sec-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans',sans-serif;}
+.jv-sec-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.jv-text{font-size:14px;color:var(--text2);line-height:1.8;}
+.jv-code{background:var(--code-bg);border:1px solid var(--border);border-radius:9px;padding:15px;font-family:'Fira Code',monospace;font-size:12px;color:#cdd9e5;white-space:pre-wrap;line-height:1.8;overflow-x:auto;}
+.jv-pts{display:flex;flex-direction:column;gap:7px;}
+.jv-pt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--bg2);border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.6;}
+.jv-bullet{color:var(--accent);font-size:9px;margin-top:4px;flex-shrink:0;}
+.jv-tags{display:flex;flex-wrap:wrap;gap:6px;}
+
+/* ── DASHBOARD ── */
+.db-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px;margin-bottom:26px;}
+.db-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;transition:all .2s;cursor:pointer;}
+.db-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.db-icon{font-size:26px;margin-bottom:10px;}
+.db-num{font-size:34px;font-weight:400;font-family:'DM Serif Display',serif;letter-spacing:-1px;line-height:1;}
+.db-lbl{font-size:12px;color:var(--text2);margin-top:5px;}
+
+.prog-row{display:flex;align-items:center;gap:11px;margin-bottom:8px;}
+.prog-lbl{font-size:11.5px;color:var(--text2);width:150px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prog-bar{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:3px;transition:width .5s;}
+.prog-num{font-size:11px;color:var(--text3);width:32px;text-align:right;}
+
+.streak-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
+.streak-day{width:28px;height:28px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text3);}
+.streak-day.has-entry{background:rgba(84,197,248,.25);color:var(--accent);}
+.streak-day.today{border:2px solid var(--accent);color:var(--accent);}
+
+/* ── MODALS ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);animation:fadeIn .18s;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:16px;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow);animation:slideUp .22s;}
+.modal-lg{max-width:920px;}
+@keyframes slideUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 26px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:1;}
+.modal-title{font-size:19px;font-weight:400;font-family:'DM Serif Display',serif;}
+.modal-x{background:var(--card2);border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.modal-x:hover{background:var(--red);color:white;border-color:var(--red);}
+.modal-body{padding:26px;}
+
+/* EXPORT DROPDOWN */
+.export-wrap{position:relative;}
+.export-drop{position:absolute;top:calc(100% + 6px);right:0;background:var(--card2);border:1px solid var(--border2);border-radius:10px;min-width:210px;box-shadow:var(--shadow);z-index:500;overflow:hidden;animation:slideUp .18s;}
+.export-drop-item{display:flex;align-items:center;gap:10px;padding:11px 16px;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .14s;border-bottom:1px solid var(--border);}
+.export-drop-item:last-child{border-bottom:none;}
+.export-drop-item:hover{background:var(--card);color:var(--text);}
+.export-drop-item .edi{font-size:16px;}
+.export-drop-item small{display:block;font-size:11px;font-weight:400;color:var(--text3);margin-top:1px;}
+
+/* PDF PROGRESS OVERLAY */
+.pdf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9998;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.pdf-box{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:36px 44px;text-align:center;min-width:320px;box-shadow:var(--shadow);}
+.pdf-title{font-size:18px;font-weight:400;font-family:'DM Serif Display',serif;margin-bottom:8px;}
+.pdf-sub{font-size:13px;color:var(--text2);margin-bottom:22px;}
+.pdf-prog-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:10px;}
+.pdf-prog-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .3s;}
+.pdf-prog-label{font-size:12px;color:var(--text3);}
+
+.toast{position:fixed;bottom:22px;right:22px;z-index:9999;background:var(--card2);border:1px solid var(--accent2);border-radius:10px;padding:11px 18px;font-size:13px;color:var(--text);display:flex;align-items:center;gap:9px;box-shadow:var(--shadow);animation:tIn .25s,tOut .25s 2.5s forwards;max-width:300px;}
+@keyframes tIn{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes tOut{from{opacity:1}to{opacity:0;transform:translateY(8px)}}
+
+/* MISC */
+.empty-state{text-align:center;padding:50px 20px;color:var(--text3);}
+.empty-state .ee{font-size:44px;display:block;margin-bottom:10px;opacity:.35;}
+@media(max-width:1024px){.topic-layout,.journal-layout{grid-template-columns:240px 1fr;}}
+@media(max-width:850px){.topic-layout,.journal-layout{grid-template-columns:1fr;}.t-sidebar,.j-sidebar{position:static;max-height:260px;}.db-cards{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.db-cards{grid-template-columns:1fr;}.header-right .stat-pill{display:none;}.j-row2{grid-template-columns:1fr;}.t-detail,.j-main{padding:20px 16px 36px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🐦</div>
+      <div class="logo-text">Flutter <em>Tracker</em></div>
+    </a>
+    <nav>
+      <button class="nav-btn active" onclick="goPage('dashboard',this)">Dashboard</button>
+      <button class="nav-btn" onclick="goPage('topics',this)">📚 Topics</button>
+      <button class="nav-btn" onclick="goPage('journal',this)">📓 Daily Journal</button>
+    </nav>
+    <div class="header-right">
+      <div class="stat-pill">Topics <span class="n" id="sh-topics">0</span></div>
+      <div class="stat-pill">Done <span class="n" id="sh-done">0</span></div>
+      <div class="stat-pill">Journal <span class="n" id="sh-journal">0</span></div>
+      <div class="export-wrap" id="export-wrap">
+        <button class="icon-btn" onclick="toggleExportDrop()">⬇ Export ▾</button>
+        <div class="export-drop" id="export-drop" style="display:none">
+          <div class="export-drop-item" onclick="exportJSON()">
+            <span class="edi">💾</span>
+            <div>Backup (JSON)<small>Save all your data</small></div>
+          </div>
+          <div class="export-drop-item" onclick="exportPDF()">
+            <span class="edi">📄</span>
+            <div>Full Report (PDF)<small>Topics + Journal entries</small></div>
+          </div>
+          <div class="export-drop-item" onclick="exportTopicsPDF()">
+            <span class="edi">📚</span>
+            <div>Topics Only (PDF)<small>All topics with notes</small></div>
+          </div>
+          <div class="export-drop-item" onclick="exportJournalPDF()">
+            <span class="edi">📓</span>
+            <div>Journal Only (PDF)<small>All daily entries</small></div>
+          </div>
+        </div>
+      </div>
+      <label class="icon-btn" style="cursor:pointer">⬆ Import<input type="file" accept=".json" style="display:none" onchange="importData(event)"></label>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="page active" id="page-dashboard">
+  <div class="ph">
+    <div>
+      <div class="pt">Flutter <em>Learning</em> Dashboard</div>
+      <div class="ps">Your complete Flutter learning progress at a glance</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="goPage('journal',document.querySelectorAll('.nav-btn')[2])">📓 Log Today</button>
+      <button class="btn btn-ghost" onclick="goPage('topics',document.querySelectorAll('.nav-btn')[1])">📚 Study Topics</button>
+    </div>
+  </div>
+  <div class="db-cards" id="db-stats"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;flex-wrap:wrap;" id="db-lower"></div>
+</div>
+
+<!-- ═══ TOPICS ═══ -->
+<div class="page" id="page-topics">
+  <div class="ph">
+    <div>
+      <div class="pt">📚 Flutter <em>Topics</em></div>
+      <div class="ps">All topics from the official Flutter docs — track progress, add notes & code samples</div>
+    </div>
+    <button class="btn btn-ghost" onclick="openAddTopicModal()">+ Add Topic</button>
+  </div>
+  <div class="filter-bar">
+    <input class="s-input" placeholder="🔍 Search topics…" oninput="filterTopics(this.value)" id="t-search">
+    <select class="f-select" onchange="filterStatus(this.value)">
+      <option value="">All Status</option>
+      <option value="todo">Not Started</option>
+      <option value="learning">Learning</option>
+      <option value="done">Done</option>
+      <option value="revision">Needs Revision</option>
+    </select>
+    <select class="f-select" id="cat-filter" onchange="filterCat(this.value)">
+      <option value="">All Categories</option>
+    </select>
+  </div>
+  <div class="topic-layout">
+    <div class="t-sidebar" id="t-sidebar"></div>
+    <div class="t-detail" id="t-detail">
+      <div class="d-empty">
+        <div class="de-icon">🎯</div>
+        <div style="font-size:15px;font-weight:700;color:var(--text2)">Select a topic to begin</div>
+        <div style="font-size:13px">Pick any topic from the left to view details, add notes and track progress</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ JOURNAL ═══ -->
+<div class="page" id="page-journal">
+  <div class="ph">
+    <div>
+      <div class="pt">📓 Daily <em>Learning Journal</em></div>
+      <div class="ps">Record what you learn each day — concepts, code snippets, resources and reflections</div>
+    </div>
+    <button class="btn btn-primary" onclick="openJournalForm(null)">+ Log Today</button>
+  </div>
+  <div class="filter-bar">
+    <input class="s-input" placeholder="🔍 Search journal entries…" oninput="filterJournal(this.value)" id="j-search">
+    <select class="f-select" onchange="filterJournalMood(this.value)">
+      <option value="">All Moods</option>
+      <option value="great">🚀 Great session</option>
+      <option value="good">😊 Good progress</option>
+      <option value="okay">🤔 Okay</option>
+      <option value="hard">😵 Struggled</option>
+    </select>
+  </div>
+  <div class="journal-layout">
+    <div class="j-sidebar">
+      <div class="j-sidebar-head">
+        <span class="j-sidebar-title">Entries</span>
+        <span style="font-size:11px;color:var(--accent)" id="j-count">0 days</span>
+      </div>
+      <div id="j-sidebar-list"></div>
+    </div>
+    <div class="j-main" id="j-main">
+      <div class="j-empty">
+        <span style="font-size:48px;opacity:.25">📓</span>
+        <div style="font-size:15px;font-weight:700;color:var(--text2)">No entry selected</div>
+        <div style="font-size:13px">Click "+ Log Today" to start your first journal entry</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADD TOPIC MODAL ═══ -->
+<div class="overlay" id="modal-add-topic" style="display:none" onclick="closeOverlay(event,'modal-add-topic')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title">Add New Topic</div>
+      <button class="modal-x" onclick="closeModal('modal-add-topic')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="margin-bottom:14px;"><label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text2);margin-bottom:7px;">Topic Name</label><input class="j-inp" id="at-name" placeholder="e.g. Hero Animations"></div>
+      <div style="margin-bottom:14px;"><label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text2);margin-bottom:7px;">Category</label>
+        <select class="j-select" id="at-cat">
+          <option>Getting Started</option><option>Dart Language</option><option>Widget Fundamentals</option>
+          <option>UI / Layout</option><option>Adaptive & Responsive</option><option>Design & Theming</option>
+          <option>Animations</option><option>Interactivity & Gestures</option><option>Navigation & Routing</option>
+          <option>State Management</option><option>Networking & HTTP</option><option>Data & Persistence</option>
+          <option>Firebase</option><option>App Architecture</option><option>Platform Integration</option>
+          <option>Packages & Plugins</option><option>Testing & Debugging</option><option>Performance</option>
+          <option>Deployment</option><option>Accessibility</option><option>Internationalization</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div style="margin-bottom:14px;"><label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text2);margin-bottom:7px;">Doc URL (optional)</label><input class="j-inp" id="at-url" placeholder="https://docs.flutter.dev/…"></div>
+      <div style="margin-bottom:18px;"><label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text2);margin-bottom:7px;">Description</label><textarea class="j-textarea" id="at-desc" placeholder="Brief description…" style="min-height:65px;"></textarea></div>
+      <div style="display:flex;gap:9px;justify-content:flex-end;">
+        <button class="btn btn-ghost" onclick="closeModal('modal-add-topic')">Cancel</button>
+        <button class="btn btn-primary" onclick="addTopic()">Add Topic</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ JOURNAL FORM MODAL ═══ -->
+<div class="overlay" id="modal-journal" style="display:none" onclick="closeOverlay(event,'modal-journal')">
+  <div class="modal modal-lg" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title" id="jm-title">Log Today's Learning</div>
+      <button class="modal-x" onclick="closeModal('modal-journal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="j-form">
+        <div class="j-row2">
+          <div class="j-field"><label>Date</label><input class="j-inp" type="date" id="jf-date"></div>
+          <div class="j-field"><label>Session Mood</label>
+            <select class="j-select" id="jf-mood">
+              <option value="great">🚀 Great session</option>
+              <option value="good">😊 Good progress</option>
+              <option value="okay">🤔 Okay</option>
+              <option value="hard">😵 Struggled today</option>
+            </select>
+          </div>
+        </div>
+        <div class="j-field"><label>Topic / Focus Area</label><input class="j-inp" id="jf-topic" placeholder="e.g. State Management with Provider, Animations…"></div>
+        <div class="j-field"><label>What I Learned Today</label><textarea class="j-textarea" id="jf-learned" placeholder="Describe what concepts, techniques or ideas you understood today…" style="min-height:100px;"></textarea></div>
+        <div class="j-field">
+          <label>Key Points (add one by one)</label>
+          <div class="pts-builder" id="jf-pts-list"></div>
+          <div class="add-row">
+            <input class="add-inp" id="jf-pt-inp" placeholder="Add a key learning point…" onkeydown="if(event.key==='Enter')addJournalPoint()">
+            <button class="btn btn-ghost btn-sm" onclick="addJournalPoint()">+ Add</button>
+          </div>
+        </div>
+        <div class="j-row2">
+          <div class="j-field"><label>Hours Studied</label><input class="j-inp" type="number" id="jf-hours" min="0.5" max="12" step="0.5" value="2" placeholder="e.g. 2.5"></div>
+          <div class="j-field"><label>Resources Used</label><input class="j-inp" id="jf-resources" placeholder="Docs, YouTube, Course…"></div>
+        </div>
+        <div class="j-field"><label>Code Sample (optional)</label><textarea class="j-code-area" id="jf-code" placeholder="// Paste any code you wrote or learned today…"></textarea></div>
+        <div class="j-field"><label>Struggles / Blockers</label><textarea class="j-textarea" id="jf-struggles" placeholder="What was confusing or hard? What do you need to revisit?" style="min-height:75px;"></textarea></div>
+        <div class="j-field"><label>Tomorrow's Plan</label><textarea class="j-textarea" id="jf-tomorrow" placeholder="What will you study or practice next?" style="min-height:75px;"></textarea></div>
+        <div style="display:flex;gap:9px;justify-content:flex-end;padding-top:4px;">
+          <button class="btn btn-ghost" onclick="closeModal('modal-journal')">Cancel</button>
+          <button class="btn btn-success" onclick="saveJournalEntry()">💾 Save Entry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════
+const SK = 'flutter_tracker_v1';
+function load(){try{return JSON.parse(localStorage.getItem(SK))||defaultData();}catch{return defaultData();}}
+function save(d){localStorage.setItem(SK,JSON.stringify(d));updateStats();}
+function defaultData(){return{topics:defaultTopics(),journal:[],activity:[]};}
+
+function defaultTopics(){
+  const cats=[
+    {name:'Getting Started',color:'#54c5f8',url:'https://docs.flutter.dev/get-started',topics:[
+      {name:'Install Flutter & Setup',sub:['Flutter SDK installation','Android Studio / VS Code setup','Flutter doctor','Run first app','Hot reload & Hot restart'],url:'https://docs.flutter.dev/get-started/install'},
+      {name:'Flutter Project Structure',sub:['pubspec.yaml','lib/ folder','main.dart entry point','Widget tree overview','Asset management'],url:'https://docs.flutter.dev/get-started/test-drive'},
+      {name:'DevTools',sub:['Flutter Inspector','Performance view','CPU Profiler','Memory view','Network view','Logging view'],url:'https://docs.flutter.dev/tools/devtools'},
+    ]},
+    {name:'Dart Language',color:'#00b4d8',url:'https://dart.dev/learn',topics:[
+      {name:'Dart Basics',sub:['Variables & types','null safety','Functions & closures','Classes & objects','Mixins & extensions','Async / await','Streams','Generics'],url:'https://dart.dev/language'},
+      {name:'Collections & Iterables',sub:['List, Set, Map','Spread operator','Collection if/for','Iterable methods (map, where, fold)'],url:'https://dart.dev/language/collections'},
+      {name:'Object-Oriented Dart',sub:['Inheritance','Abstract classes','Interfaces','Sealed classes (Dart 3)','Records & Patterns (Dart 3)'],url:'https://dart.dev/language/classes'},
+    ]},
+    {name:'Widget Fundamentals',color:'#a8edaf',url:'https://docs.flutter.dev/ui',topics:[
+      {name:'Stateless vs Stateful Widgets',sub:['StatelessWidget lifecycle','StatefulWidget & State','setState()','Widget immutability','BuildContext'],url:'https://docs.flutter.dev/ui/interactivity#stateful-and-stateless-widgets'},
+      {name:'Core Widgets',sub:['Text & RichText','Container & SizedBox','Row & Column','Stack & Positioned','Scaffold & AppBar','ListView & GridView','Image & Icon'],url:'https://docs.flutter.dev/ui/widgets/basics'},
+      {name:'Material & Cupertino',sub:['Material 3 components','MaterialApp & ThemeData','CupertinoApp','Platform adaptive widgets','SnackBar, Dialog, BottomSheet'],url:'https://docs.flutter.dev/ui/widgets/material'},
+      {name:'Widget Keys',sub:['GlobalKey','LocalKey','ValueKey','UniqueKey','When to use keys'],url:'https://api.flutter.dev/flutter/foundation/Key-class.html'},
+    ]},
+    {name:'UI / Layout',color:'#f9c74f',url:'https://docs.flutter.dev/ui/layout',topics:[
+      {name:'Layout Fundamentals',sub:['Constraints model (tight vs loose)','"Constraints flow down, sizes flow up"','BoxConstraints','Flex layout','IntrinsicWidth & IntrinsicHeight'],url:'https://docs.flutter.dev/ui/layout/constraints'},
+      {name:'Slivers & Scrolling',sub:['CustomScrollView','SliverAppBar','SliverList & SliverGrid','SliverToBoxAdapter','NestedScrollView','DraggableScrollableSheet'],url:'https://docs.flutter.dev/ui/layout/scrolling'},
+      {name:'Custom Painting',sub:['CustomPainter','Canvas API','Paint & Path','ClipPath & ClipRRect','ShaderMask & BackdropFilter'],url:'https://api.flutter.dev/flutter/rendering/CustomPainter-class.html'},
+      {name:'Responsive & Adaptive UI',sub:['MediaQuery','LayoutBuilder','AdaptiveScaffold (flutter_adaptive_scaffold)','Breakpoints','Foldable support','Platform.isIOS / isAndroid'],url:'https://docs.flutter.dev/ui/adaptive-responsive'},
+    ]},
+    {name:'Animations',color:'#f06292',url:'https://docs.flutter.dev/ui/animations',topics:[
+      {name:'Implicit Animations',sub:['AnimatedContainer','AnimatedOpacity','AnimatedAlign','AnimatedSwitcher','TweenAnimationBuilder'],url:'https://docs.flutter.dev/ui/animations/implicit-animations'},
+      {name:'Explicit Animations',sub:['AnimationController','Tween & CurvedAnimation','AnimatedBuilder & AnimatedWidget','TickerProvider (vsync)','AnimationStatus'],url:'https://docs.flutter.dev/ui/animations/tutorial'},
+      {name:'Hero Animations',sub:['Hero widget','HeroController','Flight path customization','Nested heroes'],url:'https://docs.flutter.dev/ui/animations/hero-animations'},
+      {name:'Page Transitions',sub:['PageRouteBuilder','CupertinoPageRoute','Custom route transitions','Shared axis transition (animations package)'],url:'https://docs.flutter.dev/cookbook/animation/page-route-animation'},
+      {name:'Staggered & Physics',sub:['Staggered animations','Interval & delay','SpringSimulation','GravitySimulation','BouncingScrollPhysics'],url:'https://docs.flutter.dev/ui/animations/staggered-animations'},
+    ]},
+    {name:'Interactivity & Gestures',color:'#ffb74d',url:'https://docs.flutter.dev/ui/interactivity',topics:[
+      {name:'Gesture Detection',sub:['GestureDetector','InkWell & InkResponse','Dismissible','Draggable & DragTarget','Velocity & fling gestures'],url:'https://docs.flutter.dev/ui/interactivity/gestures'},
+      {name:'Forms & Input',sub:['TextField & TextEditingController','Form & FormField','GlobalKey<FormState>','Validation','Focus & FocusNode','Input formatters'],url:'https://docs.flutter.dev/cookbook/forms/validation'},
+    ]},
+    {name:'Navigation & Routing',color:'#ba68c8',url:'https://docs.flutter.dev/ui/navigation',topics:[
+      {name:'Navigator 1.0',sub:['Navigator.push/pop','Named routes','RouteSettings','WillPopScope','Passing data between routes'],url:'https://docs.flutter.dev/cookbook/navigation/navigation-basics'},
+      {name:'Navigator 2.0 / Router',sub:['RouterDelegate','RouteInformationParser','GoRouter package','Nested navigation','Deep linking'],url:'https://docs.flutter.dev/ui/navigation/deep-linking'},
+      {name:'go_router (Recommended)',sub:['GoRoute setup','ShellRoute','redirect','queryParameters','TypedGoRoute'],url:'https://pub.dev/packages/go_router'},
+    ]},
+    {name:'State Management',color:'#4fc3f7',url:'https://docs.flutter.dev/data-and-backend/state-mgmt/intro',topics:[
+      {name:'setState & InheritedWidget',sub:['Ephemeral vs app state','InheritedWidget pattern','InheritedNotifier','Theme & MediaQuery internals'],url:'https://docs.flutter.dev/data-and-backend/state-mgmt/simple'},
+      {name:'Provider',sub:['ChangeNotifier','ChangeNotifierProvider','Consumer & Selector','ProxyProvider','MultiProvider'],url:'https://pub.dev/packages/provider'},
+      {name:'Riverpod',sub:['Provider types (StateProvider, FutureProvider, StreamProvider)','ConsumerWidget','ProviderScope','Ref & invalidate','Code generation with @riverpod'],url:'https://riverpod.dev'},
+      {name:'Bloc / Cubit',sub:['Cubit vs Bloc','Events & States','BlocProvider & BlocBuilder','BlocListener','HydratedBloc'],url:'https://bloclibrary.dev'},
+      {name:'GetX',sub:['GetxController','Rx observables','GetBuilder','Dependency injection','GetX routing'],url:'https://pub.dev/packages/get'},
+    ]},
+    {name:'Networking & HTTP',color:'#69f0ae',url:'https://docs.flutter.dev/data-and-backend/networking',topics:[
+      {name:'HTTP & Dio',sub:['http package basics','Dio interceptors','Retry logic','Multipart / file upload','REST API integration'],url:'https://docs.flutter.dev/cookbook/networking/fetch-data'},
+      {name:'JSON & Serialization',sub:['jsonDecode / jsonEncode','Manually mapping JSON','json_serializable + build_runner','Freezed for immutable models'],url:'https://docs.flutter.dev/data-and-backend/serialization/json'},
+      {name:'WebSockets & SSE',sub:['WebSocket class','web_socket_channel package','Server-Sent Events','Real-time data patterns'],url:'https://docs.flutter.dev/cookbook/networking/web-sockets'},
+    ]},
+    {name:'Data & Persistence',color:'#80cbc4',url:'https://docs.flutter.dev/data-and-backend',topics:[
+      {name:'SharedPreferences & Hive',sub:['shared_preferences basics','Hive boxes & adapters','Hive type adapters','hive_flutter setup'],url:'https://docs.flutter.dev/cookbook/persistence/key-value'},
+      {name:'SQLite / Drift',sub:['sqflite package','CRUD operations','Drift ORM','Database migrations','Reactive queries'],url:'https://docs.flutter.dev/cookbook/persistence/sqlite'},
+      {name:'File System & Paths',sub:['path_provider','Read/write files','Temporary vs app documents','Image picker & file storage'],url:'https://docs.flutter.dev/cookbook/persistence/reading-writing-files'},
+    ]},
+    {name:'Firebase',color:'#ffca28',url:'https://docs.flutter.dev/data-and-backend/firebase',topics:[
+      {name:'Firebase Core & Auth',sub:['FlutterFire setup','Firebase Auth (email, Google, Apple)','FirebaseUI Auth','Auth state changes'],url:'https://firebase.google.com/docs/flutter/setup'},
+      {name:'Firestore',sub:['Collection & Document reads','Stream & Future queries','where / orderBy / limit','Transactions & batched writes','Offline persistence'],url:'https://firebase.google.com/docs/firestore'},
+      {name:'Firebase Storage & FCM',sub:['Upload / download files','Firebase Cloud Messaging','Foreground & background notifications','Local notifications'],url:'https://firebase.google.com/docs/storage'},
+    ]},
+    {name:'App Architecture',color:'#ef9a9a',url:'https://docs.flutter.dev/app-architecture',topics:[
+      {name:'Clean Architecture in Flutter',sub:['Presentation / Domain / Data layers','Repository pattern','Use cases','Dependency injection (get_it + injectable)'],url:'https://docs.flutter.dev/app-architecture/guide'},
+      {name:'MVVM Pattern',sub:['ViewModel with ChangeNotifier','View <-> ViewModel binding','Service layer','Testing each layer'],url:'https://docs.flutter.dev/app-architecture/case-study/ui-layer'},
+      {name:'Dependency Injection',sub:['get_it setup','injectable code generation','Service locator vs constructor injection','Testing with fakes'],url:'https://docs.flutter.dev/app-architecture/case-study/dependency-injection'},
+    ]},
+    {name:'Platform Integration',color:'#ce93d8',url:'https://docs.flutter.dev/platform-integration',topics:[
+      {name:'Platform Channels',sub:['MethodChannel','EventChannel','BasicMessageChannel','Pigeon for type-safe channels'],url:'https://docs.flutter.dev/platform-integration/platform-channels'},
+      {name:'Android Integration',sub:['AndroidManifest.xml','Permissions','Jetpack Compose interop','Splash screen','App flavors (Android)'],url:'https://docs.flutter.dev/platform-integration/android/setup'},
+      {name:'iOS Integration',sub:['Info.plist','Capabilities & entitlements','Universal Links','App extensions','App Clip'],url:'https://docs.flutter.dev/platform-integration/ios/setup'},
+      {name:'Web & Desktop',sub:['Flutter Web setup','PWA manifest','WASM compilation','Flutter desktop (macOS/Windows/Linux)','Window management'],url:'https://docs.flutter.dev/platform-integration/web'},
+    ]},
+    {name:'Testing & Debugging',color:'#aed6f1',url:'https://docs.flutter.dev/testing',topics:[
+      {name:'Unit Testing',sub:['flutter_test setup','Mockito & mocktail','Testing pure Dart classes','Testing with fakes','Coverage reports'],url:'https://docs.flutter.dev/cookbook/testing/unit/introduction'},
+      {name:'Widget Testing',sub:['WidgetTester','pump & pumpAndSettle','Finders','Simulate user interaction','Golden (snapshot) testing'],url:'https://docs.flutter.dev/cookbook/testing/widget/introduction'},
+      {name:'Integration Testing',sub:['integration_test package','Flutter driver','End-to-end flows','Running on CI'],url:'https://docs.flutter.dev/cookbook/testing/integration/introduction'},
+      {name:'Debugging Tools',sub:['Flutter Inspector','print & debugPrint','assert & debugger()','Observatory & DevTools','Common Flutter errors'],url:'https://docs.flutter.dev/testing/debugging'},
+    ]},
+    {name:'Performance',color:'#a5d6a7',url:'https://docs.flutter.dev/perf',topics:[
+      {name:'Rendering Performance',sub:['Widget rebuilds (const, RepaintBoundary)','Jank & frame budget (16ms)','Impeller rendering engine','Performance overlay','Timeline view'],url:'https://docs.flutter.dev/perf/rendering-performance'},
+      {name:'App Size & Launch',sub:['App thinning','Deferred components','Lazy loading','App startup performance','Obfuscate Dart code'],url:'https://docs.flutter.dev/perf/app-size'},
+      {name:'Isolates & Concurrency',sub:['Dart isolates','compute() function','Isolate.spawn','Background processing','Asynchronous gap performance'],url:'https://docs.flutter.dev/perf/isolates'},
+    ]},
+    {name:'Deployment',color:'#ffcc80',url:'https://docs.flutter.dev/deployment',topics:[
+      {name:'Android Release',sub:['Signing keystore','Build APK vs AAB','Play Store upload','ProGuard / R8','Gradle build flavors'],url:'https://docs.flutter.dev/deployment/android'},
+      {name:'iOS Release',sub:['Provisioning profiles','Xcode Archive','App Store Connect','TestFlight','Certificates management'],url:'https://docs.flutter.dev/deployment/ios'},
+      {name:'CI/CD',sub:['Fastlane for Flutter','GitHub Actions workflow','Codemagic','Bitrise','Automated testing in CI'],url:'https://docs.flutter.dev/deployment/cd'},
+    ]},
+  ];
+  let all=[]; let id=1;
+  cats.forEach(cat=>{
+    cat.topics.forEach(t=>{
+      all.push({id:id++,name:t.name,category:cat.name,url:t.url||'',description:'',subtopics:t.sub.map((s,i)=>({id:id*100+i,name:s})),status:'todo',points:[],codeFiles:[],updatedAt:null});
+    });
+  });
+  return all;
+}
+
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+let D = load();
+let curTopicId = null;
+let curJournalId = null;
+let editingJournalId = null;
+let pendingPts = [];
+let fSearch='', fStatus='', fCat='';
+let jSearch='', jMood='';
+
+function updateStats(){
+  const done=D.topics.filter(t=>t.status==='done').length;
+  document.getElementById('sh-topics').textContent=D.topics.length;
+  document.getElementById('sh-done').textContent=done;
+  document.getElementById('sh-journal').textContent=D.journal.length;
+}
+
+// ════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════
+function goPage(page, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(page==='topics') renderSidebar();
+  if(page==='journal') renderJournalSidebar();
+  if(page==='dashboard') renderDashboard();
+}
+
+// ════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════
+function renderDashboard(){
+  const d=D; const total=d.topics.length;
+  const done=d.topics.filter(t=>t.status==='done').length;
+  const learning=d.topics.filter(t=>t.status==='learning').length;
+  const revision=d.topics.filter(t=>t.status==='revision').length;
+  const pct=total?Math.round(done/total*100):0;
+  const totalHours=d.journal.reduce((s,j)=>s+(parseFloat(j.hours)||0),0);
+
+  document.getElementById('db-stats').innerHTML=`
+    <div class="db-card" onclick="goPage('topics',document.querySelectorAll('.nav-btn')[1])">
+      <div class="db-icon">📚</div><div class="db-num">${total}</div><div class="db-lbl">Total Topics</div>
+    </div>
+    <div class="db-card" onclick="goPage('topics',document.querySelectorAll('.nav-btn')[1])">
+      <div class="db-icon">✅</div><div class="db-num" style="color:var(--accent2)">${done}</div><div class="db-lbl">Topics Done</div>
+    </div>
+    <div class="db-card">
+      <div class="db-icon">⚡</div><div class="db-num" style="color:var(--accent3)">${learning}</div><div class="db-lbl">Currently Learning</div>
+    </div>
+    <div class="db-card">
+      <div class="db-icon">🔄</div><div class="db-num" style="color:var(--accent5)">${revision}</div><div class="db-lbl">Needs Revision</div>
+    </div>
+    <div class="db-card" onclick="goPage('journal',document.querySelectorAll('.nav-btn')[2])">
+      <div class="db-icon">📓</div><div class="db-num" style="color:var(--accent)">${d.journal.length}</div><div class="db-lbl">Journal Entries</div>
+    </div>
+    <div class="db-card">
+      <div class="db-icon">⏱</div><div class="db-num" style="color:var(--accent4)">${totalHours.toFixed(1)}<span style="font-size:14px">h</span></div><div class="db-lbl">Total Hours Logged</div>
+    </div>
+    <div class="db-card">
+      <div class="db-icon">📊</div><div class="db-num" style="color:var(--accent)">${pct}<span style="font-size:16px">%</span></div><div class="db-lbl">Completion</div>
+    </div>
+  `;
+
+  // Category progress
+  const cats=[...new Set(d.topics.map(t=>t.category))];
+  const catProg=cats.map(c=>{
+    const ct=d.topics.filter(t=>t.category===c); const cd=ct.filter(t=>t.status==='done').length;
+    return{name:c,pct:ct.length?Math.round(cd/ct.length*100):0,total:ct.length,done:cd};
+  }).sort((a,b)=>b.pct-a.pct);
+
+  // Streak (last 30 days)
+  const today=new Date(); const days30=[];
+  for(let i=29;i>=0;i--){const d2=new Date(today);d2.setDate(d2.getDate()-i);days30.push(d2.toISOString().split('T')[0]);}
+  const journalDates=new Set(D.journal.map(j=>j.date));
+  const todayStr=today.toISOString().split('T')[0];
+  let streak=0,checking=true;
+  for(let i=29;i>=0;i--){const ds=days30[i];if(journalDates.has(ds)){if(checking)streak++;}else{checking=false;break;}}
+
+  // Recent journal
+  const recentJ=([...d.journal].sort((a,b)=>new Date(b.date)-new Date(a.date))).slice(0,6);
+
+  document.getElementById('db-lower').innerHTML=`
+    <div style="grid-column:1/3;">
+      <div class="db-card" style="cursor:default;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;">Progress by Category</div>
+          <div style="font-size:12px;color:var(--accent)">${pct}% overall</div>
+        </div>
+        ${catProg.slice(0,12).map(c=>`
+          <div class="prog-row">
+            <div class="prog-lbl">${esc(c.name)}</div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${c.pct}%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div>
+            <div class="prog-num">${c.pct}%</div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="db-card" style="cursor:default;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;">Study Streak</div>
+          <div style="font-size:18px;font-weight:400;font-family:'DM Serif Display',serif;color:var(--accent)">${streak} <span style="font-size:12px;color:var(--text3)">days</span></div>
+        </div>
+        <div class="streak-row">
+          ${days30.map(ds=>`<div class="streak-day ${journalDates.has(ds)?'has-entry':''} ${ds===todayStr?'today':''}" title="${ds}">${new Date(ds).getDate()}</div>`).join('')}
+        </div>
+        <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px;">Recent Journal</div>
+          ${recentJ.length?recentJ.map(j=>`
+            <div style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="goPage('journal',document.querySelectorAll('.nav-btn')[2]);setTimeout(()=>selectJournal('${j.id}'),100)">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;font-weight:600;">${esc(j.topic||j.date)}</span>
+                <span style="font-size:11px;color:var(--text3)">${j.date}</span>
+              </div>
+              <div style="font-size:11px;color:var(--text3);margin-top:2px">${(j.hours||0)}h · ${(j.points||[]).length} points</div>
+            </div>`).join(''):'<div style="color:var(--text3);font-size:13px;">No entries yet</div>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ════════════════════════════════════════════
+// TOPICS
+// ════════════════════════════════════════════
+function filteredTopics(){
+  return D.topics.filter(t=>{
+    const ms=!fSearch||t.name.toLowerCase().includes(fSearch.toLowerCase())||t.category.toLowerCase().includes(fSearch.toLowerCase());
+    const mst=!fStatus||t.status===fStatus;
+    const mc=!fCat||t.category===fCat;
+    return ms&&mst&&mc;
+  });
+}
+
+function renderSidebar(){
+  const ft=filteredTopics();
+  const allCats=[...new Set(D.topics.map(t=>t.category))];
+  const cf=document.getElementById('cat-filter');
+  cf.innerHTML='<option value="">All Categories</option>'+allCats.map(c=>`<option value="${esc(c)}" ${fCat===c?'selected':''}>${esc(c)}</option>`).join('');
+
+  const cats=[...new Set(ft.map(t=>t.category))];
+  let html='';
+  cats.forEach(cat=>{
+    const ct=ft.filter(t=>t.category===cat);
+    const cdone=ct.filter(t=>t.status==='done').length;
+    html+=`<div>
+      <div class="sg-head" onclick="toggleSG(this)">
+        <span>${esc(cat)}</span>
+        <span class="sg-count">${cdone}/${ct.length}</span>
+      </div>
+      <div class="sg-body" style="max-height:2000px">
+        ${ct.map(t=>`
+          <div class="si ${curTopicId===t.id?'active':''}" id="si-${t.id}" onclick="selectTopic(${t.id})">
+            <span class="si-name">${esc(t.name)}</span>
+            <span class="sdot ${t.status==='done'?'sdot-done':t.status==='learning'||t.status==='revision'?'sdot-prog':'sdot-todo'}"></span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  if(!html)html='<div style="padding:20px;text-align:center;color:var(--text3);font-size:13px">No topics found</div>';
+  document.getElementById('t-sidebar').innerHTML=html;
+}
+
+function toggleSG(el){const b=el.nextElementSibling;b.style.maxHeight=b.style.maxHeight==='0px'?'2000px':'0px';}
+function filterTopics(v){fSearch=v;renderSidebar();}
+function filterStatus(v){fStatus=v;renderSidebar();}
+function filterCat(v){fCat=v;renderSidebar();}
+
+function selectTopic(id){
+  curTopicId=id;
+  document.querySelectorAll('.si').forEach(el=>el.classList.toggle('active',el.id===`si-${id}`));
+  const t=D.topics.find(x=>x.id===id); if(!t) return;
+  const detail=document.getElementById('t-detail');
+  detail.innerHTML=`
+    <div class="d-head">
+      <div>
+        <div class="d-title">${esc(t.name)}</div>
+        <div class="d-cat">${esc(t.category)}</div>
+        ${t.url?`<a class="d-doc-link" href="${esc(t.url)}" target="_blank">📖 Official Docs ↗</a>`:''}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" onclick="deleteTopic(${t.id})">🗑 Delete</button>
+      </div>
+    </div>
+
+    <div class="st-row">
+      <span class="st-lbl">Status:</span>
+      <div class="st-opts">
+        ${['todo','learning','done','revision'].map(s=>`
+          <button class="st-opt ${t.status===s?'sel':''}" data-v="${s}" onclick="setStatus(${t.id},'${s}')">
+            ${s==='todo'?'⬜ Not Started':s==='learning'?'⚡ Learning':s==='done'?'✅ Done':'🔄 Revision'}
+          </button>`).join('')}
+      </div>
+    </div>
+
+    ${t.description?`<div style="margin-bottom:20px;color:var(--text2);font-size:14px;line-height:1.75;border-left:3px solid var(--border2);padding-left:13px;">${esc(t.description)}</div>`:''}
+
+    <div class="sec">
+      <div class="sec-title">📌 Subtopics</div>
+      <div class="sub-grid" id="sub-grid-${t.id}">${renderSubs(t)}</div>
+      <div class="add-row">
+        <input class="add-inp" placeholder="Add subtopic…" id="sub-inp-${t.id}" onkeydown="if(event.key==='Enter')addSub(${t.id})">
+        <button class="btn btn-ghost btn-sm" onclick="addSub(${t.id})">+ Add</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">💡 My Notes & Key Points</div>
+      <div class="pts-list" id="pts-${t.id}">${renderPts(t)}</div>
+      <div class="add-row">
+        <input class="add-inp" placeholder="Add a key point you learned…" id="pt-inp-${t.id}" onkeydown="if(event.key==='Enter')addPt(${t.id})">
+        <button class="btn btn-success btn-sm" onclick="addPt(${t.id})">+ Add</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">💻 Code Samples</div>
+      <div class="code-list" id="code-list-${t.id}">${renderCode(t)}</div>
+      <div class="add-row">
+        <input class="code-inp" placeholder="filename.dart" id="code-name-${t.id}" style="max-width:200px;">
+        <button class="btn btn-ghost btn-sm" onclick="addCodeFile(${t.id})">+ New File</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderSubs(t){
+  if(!t.subtopics?.length)return'<div style="color:var(--text3);font-size:12px">No subtopics</div>';
+  return t.subtopics.map(s=>`<div class="sub-chip"><span class="sub-name">${esc(s.name)}</span><button class="sub-del" onclick="delSub(${t.id},${s.id})">✕</button></div>`).join('');
+}
+function renderPts(t){
+  if(!t.points?.length)return'<div style="color:var(--text3);font-size:12px;padding:6px 0">No notes yet. Add key things you learned!</div>';
+  return t.points.map(p=>`<div class="pt-item"><span class="pt-bul">▸</span><span class="pt-txt">${esc(p.text)}</span><button class="pt-del" onclick="delPt(${t.id},'${p.id}')">✕</button></div>`).join('');
+}
+function renderCode(t){
+  if(!t.codeFiles?.length)return'<div style="color:var(--text3);font-size:12px;padding:4px 0">No code samples yet</div>';
+  return t.codeFiles.map(f=>`
+    <div class="code-item">
+      <div class="code-hdr" onclick="toggleCode('cb-${f.id}')">
+        <span class="code-fname">📄 ${esc(f.name)}</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();copyCode('${f.id}')">📋</button>
+          <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();delCode(${t.id},'${f.id}')">🗑</button>
+        </div>
+      </div>
+      <div id="cb-${f.id}">
+        <textarea class="code-editor" onblur="saveCode(${t.id},'${f.id}',this.value)" placeholder="// Write your Dart/Flutter code here…">${esc(f.code||'')}</textarea>
+      </div>
+    </div>`).join('');
+}
+
+function toggleCode(id){const el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'':'none';}
+
+function setStatus(id,status){
+  const t=D.topics.find(x=>x.id===id); if(!t)return;
+  t.status=status; t.updatedAt=Date.now();
+  logActivity(`"${t.name}" → ${status}`);
+  save(D); selectTopic(id); renderSidebar(); toast('Status updated ✓');
+}
+function addPt(id){
+  const inp=document.getElementById(`pt-inp-${id}`); const txt=inp.value.trim(); if(!txt)return;
+  const t=D.topics.find(x=>x.id===id); if(!t)return;
+  if(!t.points)t.points=[];
+  t.points.push({id:Date.now().toString(),text:txt}); inp.value='';
+  logActivity(`Added note to "${t.name}"`); save(D);
+  document.getElementById(`pts-${id}`).innerHTML=renderPts(t); toast('Note saved ✓');
+}
+function delPt(tid,pid){const t=D.topics.find(x=>x.id===tid);if(!t)return;t.points=t.points.filter(p=>p.id!==pid);save(D);document.getElementById(`pts-${tid}`).innerHTML=renderPts(t);}
+function addSub(id){
+  const inp=document.getElementById(`sub-inp-${id}`); const name=inp.value.trim(); if(!name)return;
+  const t=D.topics.find(x=>x.id===id); if(!t)return;
+  if(!t.subtopics)t.subtopics=[];
+  t.subtopics.push({id:Date.now(),name}); inp.value=''; save(D);
+  document.getElementById(`sub-grid-${id}`).innerHTML=renderSubs(t);
+}
+function delSub(tid,sid){const t=D.topics.find(x=>x.id===tid);if(!t)return;t.subtopics=t.subtopics.filter(s=>s.id!==sid);save(D);document.getElementById(`sub-grid-${tid}`).innerHTML=renderSubs(t);}
+function addCodeFile(tid){
+  const inp=document.getElementById(`code-name-${tid}`); let name=inp.value.trim()||`sample_${Date.now()}.dart`;
+  if(!name.includes('.'))name+='.dart';
+  const t=D.topics.find(x=>x.id===tid); if(!t)return;
+  if(!t.codeFiles)t.codeFiles=[];
+  t.codeFiles.push({id:Date.now().toString(),name,code:''}); inp.value=''; save(D);
+  document.getElementById(`code-list-${tid}`).innerHTML=renderCode(t);
+}
+function saveCode(tid,fid,val){const t=D.topics.find(x=>x.id===tid);if(!t)return;const f=t.codeFiles?.find(x=>x.id===fid);if(f){f.code=val;save(D);}}
+function delCode(tid,fid){const t=D.topics.find(x=>x.id===tid);if(!t)return;t.codeFiles=t.codeFiles.filter(f=>f.id!==fid);save(D);document.getElementById(`code-list-${tid}`).innerHTML=renderCode(t);}
+function copyCode(fid){const ta=document.querySelector(`#cb-${fid} .code-editor`);if(ta)navigator.clipboard.writeText(ta.value).then(()=>toast('Copied ✓'));}
+function deleteTopic(id){if(!confirm('Delete this topic?'))return;D.topics=D.topics.filter(t=>t.id!==id);curTopicId=null;save(D);renderSidebar();document.getElementById('t-detail').innerHTML='<div class="d-empty"><div class="de-icon">🗑</div><div style="font-size:15px;font-weight:600;color:var(--text2)">Topic deleted</div></div>';toast('Deleted');}
+
+// Add topic modal
+function openAddTopicModal(){document.getElementById('at-name').value='';document.getElementById('at-desc').value='';document.getElementById('at-url').value='';document.getElementById('modal-add-topic').style.display='flex';}
+function addTopic(){
+  const name=document.getElementById('at-name').value.trim(); if(!name){alert('Enter a name');return;}
+  const t={id:Date.now(),name,category:document.getElementById('at-cat').value,url:document.getElementById('at-url').value.trim(),description:document.getElementById('at-desc').value.trim(),subtopics:[],status:'todo',points:[],codeFiles:[],updatedAt:null};
+  D.topics.push(t); logActivity(`Added topic "${name}"`); save(D); closeModal('modal-add-topic'); renderSidebar(); selectTopic(t.id); toast('Topic added ✓');
+}
+
+// ════════════════════════════════════════════
+// JOURNAL
+// ════════════════════════════════════════════
+function renderJournalSidebar(){
+  const entries=filterJournalEntries();
+  document.getElementById('j-count').textContent=`${D.journal.length} day${D.journal.length!==1?'s':''}`;
+  const sorted=[...entries].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  document.getElementById('j-sidebar-list').innerHTML=sorted.length?sorted.map(j=>`
+    <div class="j-entry-item ${curJournalId===j.id?'active':''}" id="jsi-${j.id}" onclick="selectJournal('${j.id}')">
+      <div class="j-entry-date">${formatDate(j.date)}</div>
+      <div class="j-entry-preview">${esc(j.topic||'General study')}</div>
+      <div class="j-entry-tags">
+        ${moodBadge(j.mood,true)}
+        ${j.hours?`<span class="j-tag">⏱ ${j.hours}h</span>`:''}
+        ${(j.points||[]).length?`<span class="j-tag">💡 ${j.points.length} pts</span>`:''}
+      </div>
+    </div>`).join(''):`<div style="padding:20px;text-align:center;color:var(--text3);font-size:13px">No entries yet</div>`;
+}
+
+function filterJournalEntries(){
+  return D.journal.filter(j=>{
+    const ms=!jSearch||(j.topic||'').toLowerCase().includes(jSearch.toLowerCase())||(j.learned||'').toLowerCase().includes(jSearch.toLowerCase())||(j.points||[]).some(p=>p.toLowerCase().includes(jSearch.toLowerCase()));
+    const mm=!jMood||j.mood===jMood;
+    return ms&&mm;
+  });
+}
+function filterJournal(v){jSearch=v;renderJournalSidebar();}
+function filterJournalMood(v){jMood=v;renderJournalSidebar();}
+
+function selectJournal(id){
+  curJournalId=id;
+  document.querySelectorAll('.j-entry-item').forEach(el=>el.classList.toggle('active',el.id===`jsi-${id}`));
+  const j=D.journal.find(x=>x.id===id); if(!j) return;
+  const main=document.getElementById('j-main');
+  main.innerHTML=`
+    <div class="jv-header">
+      <div class="jv-date">${formatDate(j.date)}</div>
+      <div class="jv-meta">
+        ${moodBadge(j.mood,false)}
+        ${j.hours?`<span style="font-size:12px;color:var(--text2)">⏱ ${j.hours} hours</span>`:''}
+        ${j.resources?`<span style="font-size:12px;color:var(--text2)">📖 ${esc(j.resources)}</span>`:''}
+        <div style="display:flex;gap:7px;margin-left:auto;">
+          <button class="btn btn-ghost btn-sm" onclick="openJournalForm('${j.id}')">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteJournal('${j.id}')">🗑</button>
+        </div>
+      </div>
+    </div>
+
+    ${j.topic?`<div class="jv-section"><div class="jv-sec-label">📌 Topic / Focus</div><div style="font-size:16px;font-weight:600;color:var(--text)">${esc(j.topic)}</div></div>`:''}
+
+    ${j.learned?`<div class="jv-section"><div class="jv-sec-label">🧠 What I Learned</div><div class="jv-text">${esc(j.learned)}</div></div>`:''}
+
+    ${(j.points||[]).length?`
+      <div class="jv-section">
+        <div class="jv-sec-label">💡 Key Points (${j.points.length})</div>
+        <div class="jv-pts">
+          ${j.points.map(p=>`<div class="jv-pt"><span class="jv-bullet">▸</span><span>${esc(p)}</span></div>`).join('')}
+        </div>
+      </div>`:''}
+
+    ${j.code?`<div class="jv-section"><div class="jv-sec-label">💻 Code Sample</div><pre class="jv-code">${esc(j.code)}</pre></div>`:''}
+
+    ${j.struggles?`<div class="jv-section"><div class="jv-sec-label">😵 Struggles / Blockers</div><div class="jv-text">${esc(j.struggles)}</div></div>`:''}
+
+    ${j.tomorrow?`<div class="jv-section"><div class="jv-sec-label">🎯 Tomorrow's Plan</div><div class="jv-text">${esc(j.tomorrow)}</div></div>`:''}
+  `;
+}
+
+function moodBadge(mood, small){
+  const map={great:['mood-great','🚀 Great'],good:['mood-good','😊 Good'],okay:['mood-okay','🤔 Okay'],hard:['mood-hard','😵 Hard']};
+  const m=map[mood]||map.good;
+  if(small)return`<span class="j-tag">${m[1]}</span>`;
+  return`<span class="jv-badge ${m[0]}">${m[1]}</span>`;
+}
+
+function formatDate(ds){
+  if(!ds)return'';
+  const d=new Date(ds+'T12:00:00');
+  return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+
+// Journal form
+pendingPts=[];
+function openJournalForm(editId){
+  editingJournalId=editId;
+  pendingPts=[];
+  document.getElementById('jm-title').textContent=editId?'Edit Journal Entry':'Log Today\'s Learning';
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('jf-date').value=today;
+  document.getElementById('jf-mood').value='good';
+  document.getElementById('jf-topic').value='';
+  document.getElementById('jf-learned').value='';
+  document.getElementById('jf-hours').value='2';
+  document.getElementById('jf-resources').value='';
+  document.getElementById('jf-code').value='';
+  document.getElementById('jf-struggles').value='';
+  document.getElementById('jf-tomorrow').value='';
+  if(editId){
+    const j=D.journal.find(x=>x.id===editId);
+    if(j){
+      document.getElementById('jf-date').value=j.date||today;
+      document.getElementById('jf-mood').value=j.mood||'good';
+      document.getElementById('jf-topic').value=j.topic||'';
+      document.getElementById('jf-learned').value=j.learned||'';
+      document.getElementById('jf-hours').value=j.hours||'2';
+      document.getElementById('jf-resources').value=j.resources||'';
+      document.getElementById('jf-code').value=j.code||'';
+      document.getElementById('jf-struggles').value=j.struggles||'';
+      document.getElementById('jf-tomorrow').value=j.tomorrow||'';
+      pendingPts=[...(j.points||[])];
+    }
+  }
+  renderPtsBuilder();
+  document.getElementById('modal-journal').style.display='flex';
+}
+
+function renderPtsBuilder(){
+  document.getElementById('jf-pts-list').innerHTML=pendingPts.map((p,i)=>`
+    <div class="pb-item">
+      <span style="color:var(--accent);font-size:9px;margin-top:4px;flex-shrink:0;">▸</span>
+      <span class="pb-txt">${esc(p)}</span>
+      <button class="pb-del" onclick="removePt(${i})">✕</button>
+    </div>`).join('')||'<div style="color:var(--text3);font-size:12px;padding:4px 0">No points added yet</div>';
+}
+function addJournalPoint(){
+  const inp=document.getElementById('jf-pt-inp'); const v=inp.value.trim(); if(!v)return;
+  pendingPts.push(v); inp.value=''; renderPtsBuilder();
+}
+function removePt(i){pendingPts.splice(i,1);renderPtsBuilder();}
+
+function saveJournalEntry(){
+  const date=document.getElementById('jf-date').value;
+  if(!date){alert('Please select a date');return;}
+  const entry={
+    id: editingJournalId||Date.now().toString(),
+    date,
+    mood:document.getElementById('jf-mood').value,
+    topic:document.getElementById('jf-topic').value.trim(),
+    learned:document.getElementById('jf-learned').value.trim(),
+    points:[...pendingPts],
+    hours:document.getElementById('jf-hours').value,
+    resources:document.getElementById('jf-resources').value.trim(),
+    code:document.getElementById('jf-code').value.trim(),
+    struggles:document.getElementById('jf-struggles').value.trim(),
+    tomorrow:document.getElementById('jf-tomorrow').value.trim(),
+    savedAt:Date.now()
+  };
+  if(editingJournalId){
+    const idx=D.journal.findIndex(x=>x.id===editingJournalId);
+    if(idx>=0)D.journal[idx]=entry;
+  } else {
+    if(!D.journal)D.journal=[];
+    // Check if entry for this date exists
+    const existing=D.journal.findIndex(x=>x.date===date);
+    if(existing>=0){if(!confirm(`An entry for ${date} already exists. Replace it?`))return; D.journal[existing]=entry;}
+    else D.journal.unshift(entry);
+    logActivity(`Journal: ${entry.topic||'Study session'} on ${date}`);
+  }
+  save(D); closeModal('modal-journal'); curJournalId=entry.id;
+  renderJournalSidebar(); selectJournal(entry.id); toast('Entry saved 🎉');
+}
+
+function deleteJournal(id){
+  if(!confirm('Delete this journal entry?'))return;
+  D.journal=D.journal.filter(x=>x.id!==id); curJournalId=null; save(D);
+  renderJournalSidebar();
+  document.getElementById('j-main').innerHTML='<div class="j-empty"><span style="font-size:48px;opacity:.25">📓</span><div style="font-size:15px;font-weight:700;color:var(--text2)">Entry deleted</div></div>';
+  toast('Deleted');
+}
+
+// ════════════════════════════════════════════
+// MODALS & UTILS
+// ════════════════════════════════════════════
+function closeModal(id){document.getElementById(id).style.display='none';}
+function closeOverlay(e,id){if(e.target===e.currentTarget)closeModal(id);}
+
+function logActivity(text){if(!D.activity)D.activity=[];D.activity.push({text,ts:Date.now()});if(D.activity.length>60)D.activity=D.activity.slice(-60);}
+
+// ════════════════════════════════════════════
+// EXPORT DROPDOWN
+// ════════════════════════════════════════════
+function toggleExportDrop(){
+  const d=document.getElementById('export-drop');
+  d.style.display=d.style.display==='none'?'block':'none';
+}
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('export-wrap');
+  if(wrap&&!wrap.contains(e.target))document.getElementById('export-drop').style.display='none';
+});
+
+function exportJSON(){
+  document.getElementById('export-drop').style.display='none';
+  const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`flutter-tracker-${new Date().toISOString().split('T')[0]}.json`; a.click();
+  toast('JSON backup downloaded ✓');
+}
+
+// Keep old name working too
+function exportData(){ exportJSON(); }
+
+function importData(e){
+  const file=e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const imp=JSON.parse(ev.target.result);
+      if(!imp.topics)throw new Error('bad');
+      if(confirm(`Import ${imp.topics.length} topics and ${(imp.journal||[]).length} journal entries? Will merge.`)){
+        imp.topics.forEach(t=>{if(!D.topics.find(x=>x.id===t.id))D.topics.push(t);});
+        (imp.journal||[]).forEach(j=>{if(!D.journal.find(x=>x.id===j.id))D.journal.push(j);});
+        save(D); renderDashboard(); toast('Imported ✓');
+      }
+    }catch{alert('Invalid file');}
+  };
+  reader.readAsText(file); e.target.value='';
+}
+
+// ════════════════════════════════════════════
+// PDF ENGINE
+// ════════════════════════════════════════════
+function showPdfProgress(msg){ 
+  let ov=document.getElementById('pdf-progress-overlay');
+  if(!ov){
+    ov=document.createElement('div'); ov.id='pdf-progress-overlay'; ov.className='pdf-overlay';
+    ov.innerHTML=`<div class="pdf-box"><div class="pdf-title">Generating PDF Report</div><div class="pdf-sub" id="pdf-msg">${msg}</div><div class="pdf-prog-track"><div class="pdf-prog-bar" id="pdf-prog" style="width:5%"></div></div><div class="pdf-prog-label" id="pdf-pct">0%</div></div>`;
+    document.body.appendChild(ov);
+  } else { document.getElementById('pdf-msg').textContent=msg; }
+}
+function setPdfProg(pct,msg){
+  const bar=document.getElementById('pdf-prog'); const lbl=document.getElementById('pdf-pct'); const m=document.getElementById('pdf-msg');
+  if(bar)bar.style.width=pct+'%'; if(lbl)lbl.textContent=pct+'%'; if(m&&msg)m.textContent=msg;
+}
+function hidePdfProgress(){ const ov=document.getElementById('pdf-progress-overlay'); if(ov)ov.remove(); }
+
+// ── PDF LAYOUT ENGINE ──
+// All measurements in mm. A4 = 210 x 297
+const PW=210, PH=297, ML=18, MR=18, MT=22, MB=22;
+const CW=PW-ML-MR; // content width = 174mm
+
+function createPDF(){return new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});}
+
+// Colors as RGB arrays
+const C={
+  bg:[7,9,15], card:[21,25,34], border:[30,37,53],
+  accent:[84,197,248], accent2:[168,237,175], accent3:[255,183,77],
+  accent4:[240,98,146], accent5:[186,104,200],
+  text:[221,230,240], text2:[122,144,170], text3:[61,80,106],
+  white:[255,255,255], darkbg:[13,16,24],
+  done:[168,237,175], learning:[255,183,77], revision:[186,104,200], todo:[61,80,106]
+};
+
+function setFill(doc,rgb){doc.setFillColor(rgb[0],rgb[1],rgb[2]);}
+function setDraw(doc,rgb){doc.setDrawColor(rgb[0],rgb[1],rgb[2]);}
+function setTxt(doc,rgb){doc.setTextColor(rgb[0],rgb[1],rgb[2]);}
+function setFont(doc,sz,style='normal'){doc.setFontSize(sz);doc.setFont('helvetica',style);}
+
+class PDFBuilder {
+  constructor(){
+    this.doc=createPDF();
+    this.y=MT;
+    this.pageNum=1;
+    this.totalPages=1;
+  }
+
+  // Draw full-page dark background
+  pageBg(){
+    setFill(this.doc,C.bg);
+    this.doc.rect(0,0,PW,PH,'F');
+    // Subtle top accent bar
+    setFill(this.doc,C.accent);
+    this.doc.rect(0,0,PW,1,'F');
+  }
+
+  newPage(){
+    this.doc.addPage();
+    this.pageNum++;
+    this.y=MT;
+    this.pageBg();
+    this.drawPageFooter();
+  }
+
+  drawPageFooter(){
+    const py=PH-10;
+    setTxt(this.doc,C.text3); setFont(this.doc,8);
+    this.doc.text('Flutter Learning Tracker',ML,py);
+    this.doc.text(`Page ${this.pageNum}`,PW-MR,py,{align:'right'});
+    setDraw(this.doc,C.border);
+    this.doc.setLineWidth(0.3);
+    this.doc.line(ML,PH-14,PW-MR,PH-14);
+  }
+
+  checkY(needed=20){
+    if(this.y+needed>PH-MB-14){this.newPage(); return true;} return false;
+  }
+
+  // Section divider line with label
+  sectionLabel(label,color=C.text3){
+    this.checkY(14);
+    setTxt(this.doc,color); setFont(this.doc,8,'bold');
+    this.doc.text(label.toUpperCase(),ML,this.y);
+    setDraw(this.doc,C.border); this.doc.setLineWidth(0.3);
+    const tw=this.doc.getTextWidth(label.toUpperCase());
+    this.doc.line(ML+tw+3,this.y-1,PW-MR,this.y-1);
+    this.y+=6;
+  }
+
+  // Card box
+  card(h,fillColor=C.card,borderColor=C.border){
+    setFill(this.doc,fillColor);
+    setDraw(this.doc,borderColor);
+    this.doc.setLineWidth(0.3);
+    this.doc.roundedRect(ML,this.y,CW,h,2,2,'FD');
+  }
+
+  // Wrapped text — returns final y
+  wrappedText(text,x,y,maxW,size=10,color=C.text2,style='normal'){
+    if(!text)return y;
+    setFont(this.doc,size,style); setTxt(this.doc,color);
+    const lines=this.doc.splitTextToSize(text,maxW);
+    lines.forEach(line=>{
+      if(this.y>PH-MB-18){this.newPage();}
+      this.doc.text(line,x,y); y+=size*0.45;
+    });
+    return y;
+  }
+
+  // Badge/chip
+  badge(text,x,y,bg,fg){
+    setFont(this.doc,7,'bold'); setTxt(this.doc,fg);
+    const tw=this.doc.getTextWidth(text);
+    setFill(this.doc,bg); setDraw(this.doc,bg);
+    this.doc.setLineWidth(0);
+    this.doc.roundedRect(x,y-3.5,tw+6,5.5,1.5,1.5,'F');
+    this.doc.text(text,x+3,y);
+    return x+tw+10;
+  }
+
+  // Bullet point row
+  bulletPoint(text,x,y,maxW){
+    setFont(this.doc,8,'normal'); setTxt(this.doc,C.accent);
+    this.doc.text('▸',x,y);
+    setTxt(this.doc,C.text2);
+    const lines=this.doc.splitTextToSize(text,maxW-8);
+    lines.forEach((line,i)=>{ this.doc.text(line,x+5,y+i*4); });
+    return y+lines.length*4+1;
+  }
+
+  // Horizontal rule
+  hr(color=C.border,thickness=0.3){
+    setDraw(this.doc,color); this.doc.setLineWidth(thickness);
+    this.doc.line(ML,this.y,PW-MR,this.y);
+    this.y+=4;
+  }
+
+  // ── COVER PAGE ──
+  drawCover(stats){
+    this.pageBg();
+    // Big gradient-ish title block
+    setFill(this.doc,[10,15,28]);
+    this.doc.roundedRect(ML,18,CW,60,4,4,'F');
+    // Accent left border
+    setFill(this.doc,C.accent);
+    this.doc.roundedRect(ML,18,2,60,1,1,'F');
+
+    setTxt(this.doc,C.accent); setFont(this.doc,9,'bold');
+    this.doc.text('FLUTTER LEARNING TRACKER',ML+8,32);
+
+    setTxt(this.doc,C.white); setFont(this.doc,22,'bold');
+    this.doc.text('Learning Progress',ML+8,46);
+    setTxt(this.doc,[150,180,220]); setFont(this.doc,22,'normal');
+    this.doc.text('Report',ML+8,56);
+
+    setTxt(this.doc,C.text3); setFont(this.doc,9,'normal');
+    const now=new Date();
+    this.doc.text(`Generated on ${now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}`,ML+8,68);
+
+    // Stats grid
+    this.y=92;
+    const statItems=[
+      {label:'Total Topics',val:stats.total,color:C.accent},
+      {label:'Completed',val:stats.done,color:C.accent2},
+      {label:'In Progress',val:stats.learning,color:C.accent3},
+      {label:'Needs Revision',val:stats.revision,color:C.accent5},
+      {label:'Journal Entries',val:stats.journalCount,color:C.accent},
+      {label:'Hours Logged',val:stats.hours+'h',color:C.accent4},
+      {label:'Completion',val:stats.pct+'%',color:C.accent2},
+    ];
+    const cols=4, cw=CW/cols;
+    statItems.forEach((s,i)=>{
+      const col=i%cols, row=Math.floor(i/cols);
+      const x=ML+col*cw, y=this.y+row*24;
+      setFill(this.doc,C.card); setDraw(this.doc,C.border); this.doc.setLineWidth(0.3);
+      this.doc.roundedRect(x+1,y,cw-3,20,2,2,'FD');
+      setTxt(this.doc,s.color); setFont(this.doc,13,'bold');
+      this.doc.text(String(s.val),x+cw/2,y+10,{align:'center'});
+      setTxt(this.doc,C.text3); setFont(this.doc,7,'normal');
+      this.doc.text(s.label,x+cw/2,y+16,{align:'center'});
+    });
+
+    // Progress bar
+    this.y+=72;
+    setTxt(this.doc,C.text2); setFont(this.doc,9,'normal');
+    this.doc.text(`Overall completion: ${stats.pct}%`,ML,this.y);
+    this.y+=5;
+    setFill(this.doc,C.border); this.doc.roundedRect(ML,this.y,CW,5,2,2,'F');
+    setFill(this.doc,C.accent2); this.doc.roundedRect(ML,this.y,CW*stats.pct/100,5,2,2,'F');
+    this.y+=14;
+
+    // Category breakdown
+    setTxt(this.doc,C.text2); setFont(this.doc,9,'bold');
+    this.doc.text('Progress by Category',ML,this.y); this.y+=7;
+    const cats=[...new Set(D.topics.map(t=>t.category))];
+    cats.forEach(cat=>{
+      if(this.y>PH-MB-20){this.newPage();}
+      const ct=D.topics.filter(t=>t.category===cat);
+      const cd=ct.filter(t=>t.status==='done').length;
+      const pct=ct.length?Math.round(cd/ct.length*100):0;
+      setTxt(this.doc,C.text2); setFont(this.doc,8,'normal');
+      this.doc.text(cat,ML,this.y+2);
+      const barX=ML+52, barW=CW-52-12;
+      setFill(this.doc,C.border); this.doc.roundedRect(barX,this.y-2,barW,4,1,1,'F');
+      if(pct>0){setFill(this.doc,C.accent); this.doc.roundedRect(barX,this.y-2,barW*pct/100,4,1,1,'F');}
+      setTxt(this.doc,C.text3); setFont(this.doc,7,'normal');
+      this.doc.text(`${pct}%`,PW-MR,this.y+2,{align:'right'});
+      this.y+=8;
+    });
+    this.drawPageFooter();
+  }
+
+  // ── TOPICS SECTION ──
+  drawTopicsSection(onlyWithNotes=false){
+    this.newPage();
+    // Section header
+    setFill(this.doc,C.darkbg); this.doc.rect(0,0,PW,28,'F');
+    setFill(this.doc,C.accent); this.doc.rect(0,0,PW,1.5,'F');
+    setTxt(this.doc,C.white); setFont(this.doc,16,'bold');
+    this.doc.text('Topics & Learning Notes',ML,18);
+    setTxt(this.doc,C.text3); setFont(this.doc,8,'normal');
+    this.doc.text(onlyWithNotes?'Showing topics with notes entered':'All topics with status and notes',ML,24);
+    this.y=38;
+
+    const cats=[...new Set(D.topics.map(t=>t.category))];
+    cats.forEach(cat=>{
+      const catTopics=D.topics.filter(t=>t.category===cat&&(!onlyWithNotes||(t.points?.length||t.codeFiles?.length)));
+      if(!catTopics.length)return;
+
+      this.checkY(18);
+      this.sectionLabel(cat,C.accent);
+
+      catTopics.forEach(t=>{
+        const cardH=this.estimateTopicCardH(t);
+        this.checkY(cardH+4);
+        this.drawTopicCard(t);
+        this.y+=4;
+      });
+    });
+  }
+
+  estimateTopicCardH(t){
+    let h=16; // header
+    if(t.subtopics?.length) h+=Math.ceil(t.subtopics.length/3)*6+4;
+    if(t.points?.length) h+=t.points.length*8+6;
+    if(t.codeFiles?.length) h+=t.codeFiles.reduce((s,f)=>{const lines=(f.code||'').split('\n').length; return s+lines*3.5+10;},0)+4;
+    return Math.max(h,14);
+  }
+
+  drawTopicCard(t){
+    // Status color
+    const scol=t.status==='done'?C.done:t.status==='learning'?C.learning:t.status==='revision'?C.revision:C.todo;
+
+    // Card background
+    setFill(this.doc,C.card); setDraw(this.doc,C.border); this.doc.setLineWidth(0.3);
+    const startY=this.y;
+    // Left accent stripe by status
+    setFill(this.doc,scol);
+    this.doc.rect(ML,startY,2,4,'F'); // will extend later
+
+    // Topic name
+    setTxt(this.doc,C.white); setFont(this.doc,10,'bold');
+    this.doc.text(t.name,ML+5,this.y+4.5);
+
+    // Status badge
+    const slabel=t.status==='done'?'DONE':t.status==='learning'?'LEARNING':t.status==='revision'?'REVISION':'NOT STARTED';
+    setFont(this.doc,7,'bold'); setTxt(this.doc,scol);
+    const stw=this.doc.getTextWidth(slabel);
+    setFill(this.doc,scol.map(v=>Math.min(255,v+180>255?v-50:v+180))); // lighter tint
+    // simpler: just text badge
+    const bx=PW-MR-stw-6;
+    setFill(this.doc,[Math.min(255,scol[0]+30),Math.min(255,scol[1]+30),Math.min(255,scol[2]+30)]);
+    this.doc.setLineWidth(0); this.doc.roundedRect(bx-1,startY+1,stw+5,5,1,1,'F');
+    setTxt(this.doc,C.bg); this.doc.text(slabel,bx+1.5,startY+5);
+    this.y+=10;
+
+    // Doc URL
+    if(t.url){
+      setTxt(this.doc,C.text3); setFont(this.doc,7,'normal');
+      this.doc.text('docs.flutter.dev',ML+5,this.y); this.y+=5;
+    }
+
+    // Subtopics
+    if(t.subtopics?.length){
+      setTxt(this.doc,C.text3); setFont(this.doc,7,'bold');
+      this.doc.text('SUBTOPICS',ML+5,this.y); this.y+=4;
+      setFont(this.doc,7.5,'normal'); setTxt(this.doc,C.text2);
+      const subChunks=[];
+      for(let i=0;i<t.subtopics.length;i+=3)subChunks.push(t.subtopics.slice(i,i+3));
+      subChunks.forEach(row=>{
+        const colW=CW/3;
+        row.forEach((s,ci)=>{
+          this.doc.text('• '+s.name,ML+5+ci*colW,this.y,{maxWidth:colW-4});
+        });
+        this.y+=5;
+      });
+      this.y+=2;
+    }
+
+    // Notes / Points
+    if(t.points?.length){
+      setTxt(this.doc,C.accent2); setFont(this.doc,7,'bold');
+      this.doc.text('MY NOTES',ML+5,this.y); this.y+=5;
+      t.points.forEach(p=>{
+        this.checkY(10);
+        setFont(this.doc,8,'normal'); setTxt(this.doc,C.accent); this.doc.text('▸',ML+5,this.y);
+        setTxt(this.doc,C.text);
+        const lines=this.doc.splitTextToSize(p.text,CW-18);
+        lines.forEach((line,li)=>{ this.doc.text(line,ML+10,this.y+li*4); });
+        this.y+=lines.length*4+1;
+      });
+      this.y+=2;
+    }
+
+    // Code files
+    if(t.codeFiles?.length){
+      t.codeFiles.forEach(f=>{
+        if(!f.code?.trim())return;
+        this.checkY(16);
+        setTxt(this.doc,C.accent2); setFont(this.doc,7.5,'bold');
+        this.doc.text('CODE: '+f.name,ML+5,this.y); this.y+=5;
+        setFill(this.doc,C.darkbg); setDraw(this.doc,C.border); this.doc.setLineWidth(0.2);
+        const codeLines=f.code.trim().split('\n').slice(0,30); // max 30 lines in PDF
+        const blockH=codeLines.length*3.8+6;
+        this.checkY(blockH+4);
+        this.doc.roundedRect(ML+3,this.y,CW-6,blockH,1.5,1.5,'FD');
+        setFont(this.doc,7,'normal'); setTxt(this.doc,[180,210,200]);
+        codeLines.forEach((line,li)=>{
+          const truncated=line.length>90?line.substring(0,90)+'…':line;
+          this.doc.text(truncated,ML+6,this.y+4+li*3.8);
+        });
+        if(f.code.split('\n').length>30){
+          setTxt(this.doc,C.text3); this.doc.text(`... ${f.code.split('\n').length-30} more lines`,ML+6,this.y+blockH-2);
+        }
+        this.y+=blockH+4;
+      });
+    }
+
+    // Draw left stripe full height
+    setFill(this.doc,scol);
+    this.doc.rect(ML,startY,2,this.y-startY,'F');
+
+    // Border around whole card
+    setFill(this.doc,[0,0,0,0]); setDraw(this.doc,C.border); this.doc.setLineWidth(0.2);
+    this.doc.roundedRect(ML,startY,CW,this.y-startY,2,2,'S');
+    this.y+=2;
+  }
+
+  // ── JOURNAL SECTION ──
+  drawJournalSection(){
+    this.newPage();
+    setFill(this.doc,C.darkbg); this.doc.rect(0,0,PW,28,'F');
+    setFill(this.doc,C.accent2); this.doc.rect(0,0,PW,1.5,'F');
+    setTxt(this.doc,C.white); setFont(this.doc,16,'bold');
+    this.doc.text('Daily Learning Journal',ML,18);
+    setTxt(this.doc,C.text3); setFont(this.doc,8,'normal');
+    this.doc.text(`${D.journal.length} entries recorded`,ML,24);
+    this.y=38;
+
+    const sorted=[...D.journal].sort((a,b)=>new Date(b.date)-new Date(a.date));
+    sorted.forEach((j,idx)=>{
+      this.checkY(30);
+      this.drawJournalCard(j,idx+1);
+      this.y+=5;
+    });
+  }
+
+  drawJournalCard(j,num){
+    const moodColors={great:C.accent2,good:C.accent,okay:C.accent3,hard:C.accent4};
+    const moodLabels={great:'GREAT SESSION',good:'GOOD PROGRESS',okay:'OKAY',hard:'STRUGGLED'};
+    const mc=moodColors[j.mood]||C.accent;
+    const ml=moodLabels[j.mood]||'GOOD';
+    const startY=this.y;
+
+    // Header band
+    setFill(this.doc,C.darkbg); setDraw(this.doc,C.border); this.doc.setLineWidth(0.2);
+    this.doc.roundedRect(ML,startY,CW,10,2,2,'FD');
+    setFill(this.doc,mc); this.doc.roundedRect(ML,startY,2,10,1,1,'F');
+
+    // Date & number
+    setTxt(this.doc,C.white); setFont(this.doc,9,'bold');
+    this.doc.text(formatDatePlain(j.date),ML+6,startY+6.5);
+
+    // Mood badge
+    setFont(this.doc,7,'bold'); setTxt(this.doc,C.bg);
+    const mlw=this.doc.getTextWidth(ml);
+    setFill(this.doc,mc);
+    this.doc.roundedRect(PW-MR-mlw-6,startY+2.5,mlw+5,5,1.5,1.5,'F');
+    this.doc.text(ml,PW-MR-mlw-3.5,startY+6.5);
+
+    // Hours pill
+    if(j.hours){
+      setFont(this.doc,7,'normal'); setTxt(this.doc,C.text3);
+      this.doc.text(`⏱ ${j.hours}h`,ML+6+(this.doc.getTextWidth(formatDatePlain(j.date)))+5,startY+6.5);
+    }
+    this.y=startY+14;
+
+    // Topic
+    if(j.topic){
+      setFont(this.doc,9.5,'bold'); setTxt(this.doc,C.text);
+      this.doc.text(j.topic,ML+3,this.y); this.y+=6;
+    }
+
+    // What I learned
+    if(j.learned){
+      setTxt(this.doc,C.text3); setFont(this.doc,7,'bold');
+      this.doc.text('WHAT I LEARNED',ML+3,this.y); this.y+=4;
+      setTxt(this.doc,C.text2); setFont(this.doc,8.5,'normal');
+      const lines=this.doc.splitTextToSize(j.learned,CW-6);
+      lines.forEach(line=>{
+        this.checkY(6);
+        this.doc.text(line,ML+3,this.y); this.y+=4.2;
+      });
+      this.y+=2;
+    }
+
+    // Key points
+    if(j.points?.length){
+      setTxt(this.doc,C.accent2); setFont(this.doc,7,'bold');
+      this.doc.text(`KEY POINTS (${j.points.length})`,ML+3,this.y); this.y+=4;
+      j.points.forEach(p=>{
+        this.checkY(8);
+        setFont(this.doc,8,'normal'); setTxt(this.doc,C.accent); this.doc.text('▸',ML+3,this.y);
+        setTxt(this.doc,C.text2);
+        const lines=this.doc.splitTextToSize(p,CW-14);
+        lines.forEach((line,li)=>{ this.doc.text(line,ML+8,this.y+li*4); });
+        this.y+=lines.length*4+1;
+      });
+      this.y+=2;
+    }
+
+    // Code sample
+    if(j.code?.trim()){
+      this.checkY(20);
+      setTxt(this.doc,C.accent2); setFont(this.doc,7,'bold');
+      this.doc.text('CODE SAMPLE',ML+3,this.y); this.y+=4;
+      setFill(this.doc,C.darkbg); setDraw(this.doc,C.border); this.doc.setLineWidth(0.2);
+      const cLines=j.code.trim().split('\n').slice(0,20);
+      const bH=cLines.length*3.6+5;
+      this.checkY(bH+4);
+      this.doc.roundedRect(ML+3,this.y,CW-6,bH,1.5,1.5,'FD');
+      setFont(this.doc,7,'normal'); setTxt(this.doc,[180,210,200]);
+      cLines.forEach((line,li)=>{ this.doc.text(line.length>90?line.slice(0,90)+'…':line,ML+6,this.y+3+li*3.6); });
+      this.y+=bH+4;
+    }
+
+    // Struggles
+    if(j.struggles){
+      this.checkY(10);
+      setTxt(this.doc,C.accent4); setFont(this.doc,7,'bold');
+      this.doc.text('STRUGGLES',ML+3,this.y); this.y+=4;
+      setTxt(this.doc,C.text2); setFont(this.doc,8,'normal');
+      const lines=this.doc.splitTextToSize(j.struggles,CW-6);
+      lines.forEach(l=>{this.checkY(5);this.doc.text(l,ML+3,this.y);this.y+=4;});
+      this.y+=2;
+    }
+
+    // Tomorrow's plan
+    if(j.tomorrow){
+      this.checkY(10);
+      setTxt(this.doc,C.accent3); setFont(this.doc,7,'bold');
+      this.doc.text("TOMORROW'S PLAN",ML+3,this.y); this.y+=4;
+      setTxt(this.doc,C.text2); setFont(this.doc,8,'normal');
+      const lines=this.doc.splitTextToSize(j.tomorrow,CW-6);
+      lines.forEach(l=>{this.checkY(5);this.doc.text(l,ML+3,this.y);this.y+=4;});
+      this.y+=2;
+    }
+
+    // Resources
+    if(j.resources){
+      this.checkY(8);
+      setTxt(this.doc,C.text3); setFont(this.doc,7.5,'normal');
+      this.doc.text('Resources: '+j.resources,ML+3,this.y); this.y+=5;
+    }
+
+    // Card border
+    setFill(this.doc,[0,0,0,0]); setDraw(this.doc,C.border); this.doc.setLineWidth(0.25);
+    this.doc.roundedRect(ML,startY,CW,this.y-startY,2,2,'S');
+    setFill(this.doc,mc); this.doc.rect(ML,startY,2,this.y-startY,'F');
+  }
+
+  save(filename){ this.doc.save(filename); }
+}
+
+function formatDatePlain(ds){
+  if(!ds)return'';
+  try{const d=new Date(ds+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'});}
+  catch{return ds;}
+}
+
+function buildStats(){
+  const total=D.topics.length;
+  const done=D.topics.filter(t=>t.status==='done').length;
+  const learning=D.topics.filter(t=>t.status==='learning').length;
+  const revision=D.topics.filter(t=>t.status==='revision').length;
+  const pct=total?Math.round(done/total*100):0;
+  const hours=D.journal.reduce((s,j)=>s+(parseFloat(j.hours)||0),0);
+  return{total,done,learning,revision,pct,journalCount:D.journal.length,hours:hours.toFixed(1)};
+}
+
+async function exportPDF(){
+  document.getElementById('export-drop').style.display='none';
+  showPdfProgress('Building cover page…');
+  await sleep(50);
+  try{
+    const b=new PDFBuilder();
+    b.drawCover(buildStats()); setPdfProg(15,'Writing topics…'); await sleep(30);
+    b.drawTopicsSection(false); setPdfProg(60,'Writing journal…'); await sleep(30);
+    b.drawJournalSection(); setPdfProg(95,'Saving file…'); await sleep(30);
+    b.save(`flutter-tracker-full-report-${today()}.pdf`);
+    hidePdfProgress(); toast('Full PDF report downloaded ✓');
+  }catch(e){hidePdfProgress();console.error(e);alert('PDF generation failed: '+e.message);}
+}
+
+async function exportTopicsPDF(){
+  document.getElementById('export-drop').style.display='none';
+  showPdfProgress('Building topics report…'); await sleep(50);
+  try{
+    const b=new PDFBuilder();
+    b.pageBg(); b.drawPageFooter();
+    // Quick cover
+    setFill(b.doc,C.darkbg); b.doc.rect(0,0,PW,28,'F');
+    setFill(b.doc,C.accent); b.doc.rect(0,0,PW,1.5,'F');
+    setTxt(b.doc,C.white); setFont(b.doc,16,'bold');
+    b.doc.text('Flutter Topics Report',ML,18);
+    setTxt(b.doc,C.text3); setFont(b.doc,8,'normal');
+    b.doc.text(`${D.topics.length} topics · ${D.topics.filter(t=>t.status==='done').length} done · Generated ${today()}`,ML,24);
+    b.y=36;
+    b.drawTopicsSection(false); setPdfProg(95,'Saving…'); await sleep(30);
+    b.save(`flutter-tracker-topics-${today()}.pdf`);
+    hidePdfProgress(); toast('Topics PDF downloaded ✓');
+  }catch(e){hidePdfProgress();console.error(e);alert('PDF generation failed: '+e.message);}
+}
+
+async function exportJournalPDF(){
+  document.getElementById('export-drop').style.display='none';
+  if(!D.journal.length){toast('No journal entries yet!');return;}
+  showPdfProgress('Building journal report…'); await sleep(50);
+  try{
+    const b=new PDFBuilder();
+    b.pageBg(); b.drawPageFooter();
+    setFill(b.doc,C.darkbg); b.doc.rect(0,0,PW,28,'F');
+    setFill(b.doc,C.accent2); b.doc.rect(0,0,PW,1.5,'F');
+    setTxt(b.doc,C.white); setFont(b.doc,16,'bold');
+    b.doc.text('Flutter Daily Journal',ML,18);
+    setTxt(b.doc,C.text3); setFont(b.doc,8,'normal');
+    const hrs=D.journal.reduce((s,j)=>s+(parseFloat(j.hours)||0),0);
+    b.doc.text(`${D.journal.length} entries · ${hrs.toFixed(1)} hours total · Generated ${today()}`,ML,24);
+    b.y=36;
+    b.drawJournalSection(); setPdfProg(95,'Saving…'); await sleep(30);
+    b.save(`flutter-tracker-journal-${today()}.pdf`);
+    hidePdfProgress(); toast('Journal PDF downloaded ✓');
+  }catch(e){hidePdfProgress();console.error(e);alert('PDF generation failed: '+e.message);}
+}
+
+function today(){return new Date().toISOString().split('T')[0];}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+function toast(msg){
+  const ex=document.querySelector('.toast');if(ex)ex.remove();
+  const t=document.createElement('div'); t.className='toast';
+  t.innerHTML=`<span style="color:var(--accent2)">✓</span> ${msg}`;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2900);
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded',()=>{updateStats();renderDashboard();});
+</script>
+</body>
+</html>
